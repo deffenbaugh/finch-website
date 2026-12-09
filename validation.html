@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finch: validation against R</title>
+<meta name="description" content="How Finch's statistics are tested against R: methods, agreement figures and the statistical methods used by each analysis.">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="media/icon.png" alt="">Finch</a>
+    <nav>
+      <a href="index.html#tour">Tour</a>
+      <a href="index.html#graphs" class="hide-small">Graphs</a>
+      <a href="index.html#analyses" class="hide-small">Analyses</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="validation.html" aria-current="page">Validation</a>
+      <a href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+<section class="intro">
+  <div class="wrap narrow">
+    <h1>Validation against R</h1>
+    <p class="lead">Finch computes its statistics with its own code. This page describes how that code is checked, how closely it agrees with R, where it agrees least, and which methods each analysis uses.</p>
+
+    <p class="aside">Summary: across 1,655 numbers compared with R, the median agreement is 14.9 significant digits, and 99.7% agree to at least 6 digits. The lowest agreements are explained below.</p>
+
+    <h2>How results are checked</h2>
+    <p>Finch's test suite runs each statistical routine on fixed data sets and compares the output with reference values computed by R 4.6.0. The references come from base R (<code>stats</code>) and the <code>survival</code>, <code>car</code>, <code>mvtnorm</code>, <code>lme4</code> and <code>lmerTest</code> packages. The scripts that produce them are kept with Finch's source code, so the references can be regenerated.</p>
+    <p>A second set of tests goes further: for every analysis in every tutorial data set, Finch writes the R script that the <em>Show R code</em> button produces, runs it in R, and compares R's numbers with the ones in Finch's results sheet. A change to Finch that alters a result fails these tests before it is released.</p>
+    <p>For this page, each comparison in the eight R-reference test files was recorded: 1,655 pairs of numbers from 226 tests (Finch 1.3.2, plus the mixed-model work released in 1.4.0). Three of them check exact textbook values rather than R output: degrees of freedom of a complete, balanced repeated-measures design.</p>
+
+    <h3>Measuring agreement</h3>
+    <p>For each pair, agreement is the number of matching significant digits, −log<sub>10</sub>(|Finch − R| / |R|). Pairs that differ by less than 10<sup>−14</sup> are counted as identical (16 digits), the limit of double-precision arithmetic.</p>
+    <p>182 reference values were written into the tests already rounded, typically to 4 to 8 digits. These were scored separately: does Finch, rounded to the same number of digits, reproduce the printed value?</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <h2 style="margin-top: 0">Figure 1. Agreement across the test suite</h2>
+    </div>
+    <figure class="wide"><img src="media/validation/fig1_agreement.png" width="2160" height="1080" alt="Figure 1: Finch values plotted against R values, and matching significant digits by area" data-zoom></figure>
+    <div class="narrow">
+      <p><b>A.</b> Each point is one result computed by both programs (n = 1,651 nonzero values), plotted as absolute values on log scales. The points lie on the line of identity across 40 orders of magnitude.</p>
+      <p><b>B.</b> Matching significant digits for the 1,473 results whose R reference was stored at full precision, grouped by area of the software. Orange bars are medians; the dotted line marks 6 digits.</p>
+
+      <table>
+        <thead><tr><th>Measure</th><th style="text-align:right">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Comparisons in the test suite</td><td class="n">1,655 (226 tests)</td></tr>
+          <tr><td>Median matching digits, full-precision references</td><td class="n">14.9</td></tr>
+          <tr><td>Results matching to at least 6 digits</td><td class="n">99.7%</td></tr>
+          <tr><td>Results matching to at least 8 digits</td><td class="n">91.7%</td></tr>
+          <tr><td>Results matching to at least 12 digits</td><td class="n">68.8%</td></tr>
+          <tr><td>Rounded R values reproduced in every printed digit</td><td class="n">180 of 182</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Where agreement is lowest</h3>
+      <ul>
+        <li><b>Two Games-Howell P values near 3 × 10<sup>−10</sup>.</b> They match to fewer digits, but the absolute difference is under 10<sup>−12</sup>.</li>
+        <li><b>Mixed models, 6.8 to 9 digits.</b> Most of the remaining difference comes from R: lme4's optimizer stops at a loose default tolerance, and when R is made to search harder its estimates move toward Finch's. The generalized mixed-model references are therefore computed with <code>glmerControl(tolPwrss = 1e-12)</code>.</li>
+        <li><b>The 2 rounded values not reproduced</b> differ in the 8th digit; both are mixed-model variance estimates.</li>
+        <li><b>Curve fits, 7 to 16 digits.</b> Fitting is iterative, so each program stops at a slightly different point once the fit has converged. Figure 2 shows what that means in practice.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid two">
+      <figure>
+        <h2 style="margin: 0 0 18px">Figure 2. Dose-response fit</h2>
+        <img src="media/validation/fig2_dose_response.png" width="2160" height="960" alt="Figure 2: four-parameter dose-response fit by Finch and by R nls" loading="lazy" data-zoom>
+        <figcaption><b>A.</b> Simulated inhibition data fitted with a four-parameter logistic model by Finch (solid line) and by R's <code>nls()</code> (dashed). <b>B.</b> Difference between the two fitted curves, in units of 10<sup>−5</sup> % response. The IC50 is 21.0135 nM in both. R was started from its own rough initial values, not from Finch's answer.</figcaption>
+      </figure>
+      <figure>
+        <h2 style="margin: 0 0 18px">Figure 3. Kaplan-Meier estimate</h2>
+        <img src="media/validation/fig3_survival.png" width="2160" height="960" alt="Figure 3: Kaplan-Meier estimate by Finch and by R survfit" loading="lazy" data-zoom>
+        <figcaption><b>A.</b> Survival estimate for one group (n = 11) from Finch (solid step line) and R's <code>survfit()</code> (circles), with R's 95% log-log confidence band. <b>B.</b> Difference between the two. The largest is 1.1 × 10<sup>−16</sup>, the size of rounding error in double-precision arithmetic.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2 style="margin-top: 0">Methods used by each analysis</h2>
+    <p>Where statistics packages differ in their defaults, Finch's choice is stated here and in the R script it writes for each analysis.</p>
+
+    <h3>Descriptive statistics</h3>
+    <ul>
+      <li>Percentiles and quartiles use the (n+1)p method, R's type 6.</li>
+      <li>Confidence intervals of the median are exact, from the binomial distribution; the actual confidence level is reported.</li>
+    </ul>
+
+    <h3>Comparing groups</h3>
+    <ul>
+      <li>Tukey P values are exact integrals of the studentized range distribution. Dunnett P values are exact many-to-one multivariate-t integrals.</li>
+      <li>Mann-Whitney and Wilcoxon tests give exact P values for small samples, including ties, by enumeration. Larger samples use a normal approximation with continuity correction.</li>
+      <li>Two-way ANOVA uses Type III sums of squares, which equal Type I for balanced designs. When every cell has data they are computed in closed form, as tests of unweighted marginal means; designs with empty cells use the regression method.</li>
+      <li>Repeated-measures ANOVA reports the Greenhouse-Geisser sphericity correction.</li>
+    </ul>
+
+    <h3>Models</h3>
+    <ul>
+      <li>Linear mixed models are fit by REML with Satterthwaite degrees of freedom, as in lmerTest.</li>
+      <li>Logistic and Poisson mixed models use the Laplace approximation with Wald tests, as in lme4's <code>glmer</code>.</li>
+    </ul>
+
+    <h3>Curve fitting</h3>
+    <ul>
+      <li>Nonlinear regression uses Levenberg-Marquardt with analytic derivatives.</li>
+      <li>Confidence intervals of the parameters are asymptotic (symmetric). EC50 and IC50 intervals are computed from the interval of logEC50 and are therefore asymmetric.</li>
+    </ul>
+
+    <h3>Survival</h3>
+    <ul>
+      <li>Kaplan-Meier confidence limits use the log-log transform.</li>
+      <li>Hazard ratios are reported by both the log-rank and Mantel-Haenszel methods. Cox regression handles tied times by the Efron method, as R's <code>coxph</code> does by default, and reports likelihood-ratio, Wald and score tests and a test of proportional hazards.</li>
+    </ul>
+
+    <h2>Repeating a result yourself</h2>
+    <p>Every results sheet has <em>Export ▸ R code for this analysis</em>. The script contains the exact values Finch analyzed (excluded cells are left out), the R calls that repeat the analysis, and a note wherever Finch's default differs from R's, such as the family over which multiple comparisons are adjusted. It needs only R and the packages named at the top.</p>
+
+    <h2>Limits</h2>
+    <p>Agreement with R shows that Finch computes each method correctly on the test data. It does not show that a method suits a particular experiment. Finch's assumption checks and its list of things to check help with that, but the choice remains the researcher's. Finch is distributed without warranty, and results should be checked before they are relied on for publication, clinical or regulatory decisions.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Finch is free software under the GNU General Public License, version 3.</p>
+      <p>Figures drawn in R from the comparison data; the script and data are available with the source.</p>
+    </div>
+    <div><p>© 2026 deffenbaugh</p></div>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+<script src="zoom.js"></script>
+</body>
+</html>

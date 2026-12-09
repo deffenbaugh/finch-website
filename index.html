@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finch: statistics and graphs for lab data</title>
+<meta name="description" content="Finch is a free Mac app for analyzing experiments and making publication figures. Results are checked against R.">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="media/icon.png" alt="">Finch</a>
+    <nav>
+      <a href="#tour">Tour</a>
+      <a href="#graphs" class="hide-small">Graphs</a>
+      <a href="#analyses" class="hide-small">Analyses</a>
+      <a href="#compare">Compare</a>
+      <a href="validation.html">Validation</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>Finch is a free Mac app for analyzing experiments and making figures.</h1>
+    <p class="lead">Enter data in a table, choose an analysis, and get a graph sized for a journal. Every result can be repeated in R with one click, and the statistics are tested against R.</p>
+    <div class="download" id="download">
+      <a class="button" href="download/Finch_1.4.1_aarch64.dmg">Download for Mac</a>
+      <small>Version 1.4.1 · 3.2 MB · macOS 11 or later on Apple Silicon (M1 and newer)</small>
+    </div>
+    <div class="shot hero">
+      <img src="media/hero.png" width="2880" height="1800" alt="Finch window showing a grouped bar graph with significance brackets, the project navigator on the left and the format panel on the right" data-zoom>
+    </div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>A short tour</h2>
+      <p>Recorded in the app, using the tutorial data sets that come with it.</p>
+    </div>
+
+    <div class="step">
+      <div>
+        <div class="num">1</div>
+        <h3>Enter data</h3>
+        <p>Type into the table or paste from Excel. Enter moves down the column, so a group goes in quickly.</p>
+        <p>A value that shouldn't count can be excluded from the right-click menu. It stays in the table, struck through, and analyses and graphs leave it out.</p>
+      </div>
+      <figure class="shot"><img src="media/enter-data.gif" width="1200" height="760" alt="Typing three new rows of values into a column table, then excluding an outlier from the right-click menu" loading="lazy" data-zoom></figure>
+    </div>
+
+    <div class="step">
+      <div>
+        <div class="num">2</div>
+        <h3>Analyze</h3>
+        <p>Pick an analysis from the list and its options. Results open on their own sheet, with assumption checks at the top and every table ready to copy.</p>
+        <p><em>Show how to report</em> writes the result as a sentence for the paper, with the test statistic, degrees of freedom and P value.</p>
+      </div>
+      <figure class="shot"><img src="media/analyze.gif" width="1200" height="760" alt="Choosing two-way ANOVA in the Analyze dialog, then showing the reporting sentence above the results" loading="lazy" data-zoom></figure>
+    </div>
+
+    <div class="step">
+      <div>
+        <div class="num">3</div>
+        <h3>Make and style a graph</h3>
+        <p>One click turns the table into a graph: here, grouped bars with each replicate shown as a point.</p>
+        <p>Click any part of the graph to change it. In the recording, the colors switch to a journal palette, each group gets its own point shape, and significance marks from the two-way ANOVA are added and changed from brackets to plain lines.</p>
+      </div>
+      <figure class="shot"><img src="media/graph.gif" width="1200" height="760" alt="Making a grouped bar graph, switching to a journal color scheme, changing point shapes to diamonds and triangles, adding significance marks and changing them to lines" loading="lazy" data-zoom></figure>
+    </div>
+
+    <div class="step">
+      <div>
+        <div class="num">4</div>
+        <h3>Build a figure</h3>
+        <p>Put graphs from different experiments on one Letter or A4 page. <em>Auto-arrange in grid</em> sizes and aligns them, and panel labels A, B, C are added with one click.</p>
+        <p>Each panel stays linked to its data, so an edited table updates the figure.</p>
+      </div>
+      <figure class="shot"><img src="media/layout.gif" width="1200" height="760" alt="Six scattered graphs on a page are arranged into a grid, then labeled A to F" loading="lazy" data-zoom></figure>
+    </div>
+
+    <div class="step">
+      <div>
+        <div class="num">5</div>
+        <h3>Export for a journal</h3>
+        <p>Choose a journal and Finch sets the figure width, then checks text size, line weight, font and resolution. <em>Fit text and lines</em> fixes what is out of range.</p>
+        <p>Formats: SVG, PDF, PNG and TIFF at 600 dpi, PowerPoint and Word.</p>
+      </div>
+      <figure class="shot"><img src="media/journal-check.gif" width="1200" height="760" alt="The export window's figure check for Nature, before and after fitting text and lines" loading="lazy" data-zoom></figure>
+    </div>
+
+    <div class="step">
+      <div>
+        <div class="num">6</div>
+        <h3>Check it in R</h3>
+        <p>Each analysis can write an R script that repeats it on exactly the values Finch used. Paste it into R or RStudio to confirm a number, or attach it to a paper.</p>
+      </div>
+      <figure class="shot"><img src="media/r-code.gif" width="1200" height="760" alt="Opening the R code for a two-way ANOVA from the results Export menu" loading="lazy" data-zoom></figure>
+    </div>
+
+    <div class="step">
+      <div>
+        <div class="num">7</div>
+        <h3>Not sure which test?</h3>
+        <p>A few questions about the experiment lead to a suggested analysis. One click runs it on the selected table.</p>
+      </div>
+      <figure class="shot"><img src="media/test-guide.gif" width="1200" height="760" alt="Answering the test guide's questions, then running the suggested one-way ANOVA" loading="lazy" data-zoom></figure>
+    </div>
+  </div>
+</section>
+
+<section id="graphs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Graphs</h2>
+      <p>Each of these was drawn by Finch from one of its tutorial data sets, without editing.</p>
+    </div>
+    <div class="gallery">
+      <figure><div class="tile"><img src="media/graphs/doseResponse-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Dose-response curves with IC50</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/twoWay-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Grouped bars with points</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/survival-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Kaplan-Meier survival</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/nested-0.png" alt="" loading="lazy" data-zoom></div><figcaption>SuperPlot: cells within mice</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/paired-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Before and after, paired</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/cytokines-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Volcano plot</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/biomarker-0.png" alt="" loading="lazy" data-zoom></div><figcaption>ROC curve</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/groups-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Scatter dot plot with an outlier</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/enzyme-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Michaelis-Menten kinetics</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/gtt-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Glucose tolerance time course</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/subsets-0.png" alt="" loading="lazy" data-zoom></div><figcaption>100% stacked bars</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/subsets-1.png" alt="" loading="lazy" data-zoom></div><figcaption>Heat map</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/cohort-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Correlation matrix</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/methods-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Bland-Altman agreement</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/standardCurve-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Standard curve with unknowns</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/halfLife-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Exponential decay, half-life</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/timecourse-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Tumor growth over time</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/repeated-0.png" alt="" loading="lazy" data-zoom></div><figcaption>Each subject across visits</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/groups-1.png" alt="" loading="lazy" data-zoom></div><figcaption>QQ plot</figcaption></figure>
+      <figure><div class="tile"><img src="media/graphs/doseResponse-1.png" alt="" loading="lazy" data-zoom></div><figcaption>Residuals of a curve fit</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="analyses">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Analyses</h2>
+      <p>Results recalculate when the data change. Each one reports its assumption checks, offers a sentence for the results section of a paper, and can be repeated in R.</p>
+    </div>
+    <div class="columns">
+      <h3>Compare groups</h3>
+      <ul>
+        <li>Unpaired, paired and Welch t tests</li>
+        <li>Mann-Whitney and Wilcoxon (exact for small samples)</li>
+        <li>One-way and repeated-measures ANOVA</li>
+        <li>Kruskal-Wallis with Dunn's test, Friedman</li>
+        <li>Two-way and three-way ANOVA, repeated measures</li>
+        <li>Tukey, Dunnett, Šídák, Bonferroni, Fisher, Games-Howell</li>
+        <li>Nested comparisons</li>
+      </ul>
+      <h3>Models</h3>
+      <ul>
+        <li>Linear mixed models with random intercepts and slopes</li>
+        <li>Logistic and Poisson mixed models</li>
+        <li>Multiple linear and logistic regression</li>
+        <li>Linear regression and correlation</li>
+      </ul>
+      <h3>Curves</h3>
+      <ul>
+        <li>4- and 3-parameter dose-response, IC50 / EC50</li>
+        <li>Michaelis-Menten</li>
+        <li>One-phase decay and association</li>
+        <li>Interpolating unknowns from a standard curve</li>
+        <li>Area under the curve</li>
+      </ul>
+      <h3>Survival</h3>
+      <ul>
+        <li>Kaplan-Meier with log-rank test</li>
+        <li>Hazard ratios, Cox regression with covariates</li>
+      </ul>
+      <h3>Counts and diagnostics</h3>
+      <ul>
+        <li>Chi-square and Fisher's exact test</li>
+        <li>Relative risk and odds ratio</li>
+        <li>ROC curves and comparing AUCs</li>
+        <li>Bland-Altman</li>
+      </ul>
+      <h3>Describe and screen</h3>
+      <ul>
+        <li>Descriptive statistics, frequency distributions</li>
+        <li>Normality tests, ROUT and Grubbs outliers</li>
+        <li>Row-by-row t tests with FDR</li>
+        <li>Correcting a list of P values</li>
+      </ul>
+    </div>
+
+    <div class="grid three" style="margin-top: 36px">
+      <figure><div class="shot"><img src="media/results.png" width="2880" height="1800" alt="Two-way ANOVA results" loading="lazy" data-zoom></div><figcaption><b>Two-way ANOVA.</b> Assumption checks first, then the ANOVA table and multiple comparisons.</figcaption></figure>
+      <figure><div class="shot"><img src="media/mixed.png" width="2880" height="1800" alt="Linear mixed-effects model results" loading="lazy" data-zoom></div><figcaption><b>Mixed model.</b> Random intercept and slope per mouse, REML with Satterthwaite degrees of freedom.</figcaption></figure>
+      <figure><div class="shot"><img src="media/curvefit-results.png" width="2880" height="1800" alt="Dose-response curve fit results" loading="lazy" data-zoom></div><figcaption><b>Curve fit.</b> Best-fit values, confidence intervals and goodness of fit for each curve.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Help with the decisions around the analysis</h2>
+      <p>Choosing a test, spotting a common mistake, writing the methods and planning the next experiment are part of the work, so they are part of the app.</p>
+    </div>
+    <div class="grid two">
+      <figure><div class="shot"><img src="media/checks.png" width="2880" height="1800" alt="The Things to check panel suggesting that SEM error bars be labeled" loading="lazy" data-zoom></div><figcaption><b>Things to check.</b> Watches the project for common problems, such as repeated measurements analyzed as independent or unlabeled SEM bars.</figcaption></figure>
+      <figure><div class="shot"><img src="media/guide.png" width="2880" height="1800" alt="The test guide recommending one-way ANOVA" loading="lazy" data-zoom></div><figcaption><b>Which test?</b> Plain questions about the design end at a suggested analysis, with the reason.</figcaption></figure>
+      <figure><div class="shot"><img src="media/methods.png" width="2880" height="1800" alt="The methods paragraph tool" loading="lazy" data-zoom></div><figcaption><b>Methods paragraph.</b> A draft statistics section listing each test used, with references.</figcaption></figure>
+      <figure><div class="shot"><img src="media/plan.png" width="2880" height="1800" alt="Planning the next experiment from a result" loading="lazy" data-zoom></div><figcaption><b>Plan the next experiment.</b> Sample size for a follow-up, from the effect just measured.</figcaption></figure>
+      <figure><div class="shot"><img src="media/power.png" width="2880" height="1800" alt="Power and sample size calculator" loading="lazy" data-zoom></div><figcaption><b>Power and sample size.</b> For t tests, ANOVA, proportions, correlation and survival (log-rank).</figcaption></figure>
+      <figure><div class="shot"><img src="media/rcode.png" width="2880" height="1800" alt="R code for a two-way ANOVA" loading="lazy" data-zoom></div><figcaption><b>R code.</b> A script that repeats the analysis, with notes where Finch's defaults differ from R's.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Getting data in and out</h2>
+      <p>CSV, TSV and Excel files in wide or long format, plate-reader exports, and tables that stay linked to a CSV file and reload when it changes.</p>
+    </div>
+    <div class="grid two">
+      <figure><div class="shot"><img src="media/plate.png" width="2880" height="1800" alt="Plate reader import with a plate map" loading="lazy" data-zoom></div><figcaption><b>Plate reader import.</b> Assign wells to groups and doses once; the map is remembered for the next plate.</figcaption></figure>
+      <figure><div class="shot"><img src="media/calculated.png" width="2880" height="1800" alt="Calculated table steps" loading="lazy" data-zoom></div><figcaption><b>Calculated tables.</b> Normalize, log-transform or subtract a control. The result stays linked to the source table.</figcaption></figure>
+      <figure><div class="shot"><img src="media/data.png" width="2880" height="1800" alt="Grouped data table" loading="lazy" data-zoom></div><figcaption><b>Data tables.</b> XY, column, grouped, contingency, survival, nested and multiple-variable tables. Excluded values stay visible but are left out of analyses.</figcaption></figure>
+      <figure><div class="shot"><img src="media/export.png" width="2880" height="1800" alt="Export window with a journal figure check" loading="lazy" data-zoom></div><figcaption><b>Export.</b> Presets for Nature, Cell Press, PNAS, PLOS and other journals.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Finch and GraphPad Prism</h2>
+      <p>Prism is the program most labs already know. Finch covers the same everyday work and adds a few things of its own.</p>
+    </div>
+    <table class="compare">
+      <thead><tr><th></th><th>Finch</th><th>GraphPad Prism</th></tr></thead>
+      <tbody>
+        <tr class="group"><th colspan="3">Cost</th></tr>
+        <tr><th>Price</th><td>Free</td><td>Subscription. Personal plans were listed at about $142 to $265 a year in 2026 (<a href="https://www.graphpad.com/how-to-buy/">source</a>)</td></tr>
+                                <tr><th>Download size</th><td>3.2 MB</td><td></td></tr>
+
+        <tr class="group"><th colspan="3">Analysis</th></tr>
+        <tr><th>t tests, ANOVA, nonparametric tests, multiple comparisons</th><td class="yes"></td><td class="yes"></td></tr>
+        <tr><th>Nonlinear curve fitting</th><td class="yes"></td><td class="yes"></td></tr>
+        <tr><th>Survival, Cox regression</th><td class="yes"></td><td class="yes"></td></tr>
+        <tr><th>Mixed models with random slopes; logistic and Poisson mixed models</th><td class="yes"></td><td></td></tr>
+        <tr><th>R script that repeats each analysis</th><td class="yes"></td><td class="no"></td></tr>
+        <tr><th>Published comparison of results against R</th><td class="yes"><a href="validation.html">1,655 values</a></td><td></td></tr>
+
+        <tr class="group"><th colspan="3">Figures</th></tr>
+        <tr><th>Journal size presets with a figure check</th><td class="yes"></td><td></td></tr>
+        <tr><th>Multi-panel layouts</th><td class="yes"></td><td class="yes"></td></tr>
+        <tr><th>Export to PowerPoint and Word</th><td class="yes"></td><td class="yes"></td></tr>
+
+        </tbody>
+    </table>
+    <p class="note">Blank cells are features we have not confirmed either way. GraphPad Prism is a trademark of its owner; Finch is an independent project and is not affiliated with it. Prices and features as of December 2026.</p>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap">
+    <div class="figures-row">
+      <div>
+        <h2 style="margin-bottom: 14px">Checked against R</h2>
+        <p>Finch's test suite runs its statistics on fixed data sets and compares every number with the same analysis in R 4.6.0, using base R and the survival, car, mvtnorm and lmerTest packages.</p>
+        <ul class="numbers">
+          <li><span>Finch-vs-R comparisons</span><span>1,655</span></li>
+          <li><span>Median matching significant digits</span><span>14.9</span></li>
+          <li><span>Values matching to at least 6 digits</span><span>99.7%</span></li>
+          <li><span>Dose-response IC50, Finch vs R</span><span>21.0135 vs 21.0135 nM</span></li>
+        </ul>
+        <p><a href="validation.html">Methods, figures and the full statistical notes →</a></p>
+      </div>
+      <figure><img src="media/validation/fig1_agreement.png" width="2160" height="1080" alt="Agreement between Finch and R: values on the line of identity across 40 orders of magnitude, and matching significant digits by area" loading="lazy" data-zoom></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap narrow">
+    <h2 style="margin-bottom: 14px">Installing</h2>
+    <ol>
+      <li>Download <a href="download/Finch_1.4.1_aarch64.dmg">Finch 1.4.1</a> and open the disk image.</li>
+      <li>Drag Finch to the Applications folder.</li>
+      <li>Finch is not yet notarized by Apple, so macOS will refuse to open it the first time. Open Terminal and run:<br><code style="font: 14px ui-monospace, Menlo, monospace; background: var(--soft); padding: 2px 6px; border-radius: 4px">xattr -cr /Applications/Finch.app</code></li>
+      <li>Open Finch. The welcome window lists the tutorial data sets.</li>
+    </ol>
+    <p style="color: var(--muted); font-size: 15px">Requires macOS 11 or later on a Mac with Apple Silicon (M1 or newer).</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Finch is free software under the GNU General Public License, version 3.</p>
+      <p>Results should be checked before they are relied on for publication, clinical or regulatory decisions.</p>
+    </div>
+    <div><p>© 2026 deffenbaugh</p></div>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+<script src="zoom.js"></script>
+</body>
+</html>
